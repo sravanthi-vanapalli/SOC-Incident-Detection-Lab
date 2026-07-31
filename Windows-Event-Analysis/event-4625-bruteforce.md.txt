@@ -1,21 +1,37 @@
-# Event ID 4625 - Failed Login Investigation
+ Event ID 4625 - Failed Login Investigation
+1. Overview
 
-## Incident Type
-Failed Authentication / Possible Brute Force
+For this lab, I investigated a failed login event recorded by Windows Security logs.
 
-## Event ID
+I created a test user account (`soc-test`) and generated failed login attempts to understand how Windows captures authentication failures and what information a SOC analyst can use during an investigation.
+
+2.Event Information
+
+Event ID:
 4625
 
-## Description
-An account failed to log on.
+Event Name:
+Failed Logon Attempt
 
-## Evidence Collected
+Log Source:
+Windows Security Logs
 
-Account Name:
+Account Involved:
 soc-test
 
 Computer:
-LAPTOP-U4QPF8QK
+SOC-LAB-PC
+
+3. What Happened?
+
+During testing, multiple incorrect login attempts were made against the test account.
+
+Windows detected these failed authentication attempts and generated Event ID 4625. This event is commonly reviewed by SOC analysts because repeated failed logins can sometimes indicate activities such as brute-force attacks or password spraying.
+
+4. Evidence Collected
+
+Account Name:
+soc-test
 
 Logon Type:
 2 (Interactive)
@@ -32,23 +48,41 @@ Sub Status:
 Source Address:
 127.0.0.1
 
-## Analysis
+5. Investigation
 
-Multiple failed authentication attempts were observed against the soc-test account.
+While reviewing the event details in Event Viewer, I focused on important fields such as the account name, logon type, failure reason, and source address.
 
-The activity was intentionally generated as part of a SOC investigation lab.
+The failure reason showed that incorrect credentials were entered during the login attempt.
 
-## MITRE ATT&CK Mapping
+Since this was a controlled lab environment, the activity was intentionally generated to understand how failed authentication attempts appear in Windows logs.
+
+6. Analyst Conclusion
+
+The event represents a failed authentication attempt against the test account.
+
+In a real SOC environment, multiple Event ID 4625 alerts occurring within a short time period would require further investigation to determine whether the activity is caused by normal user mistakes or a possible attack.
+
+7. MITRE ATT&CK Mapping
 
 Technique:
 T1110 - Brute Force
 
-## Severity
+8. Severity
 
 Low
 
-## Recommendations
+9. Recommendations
 
-- Monitor repeated failed login attempts
-- Investigate suspicious source IP addresses
-- Review successful logins after failures
+- Monitor repeated failed login attempts.
+- Investigate multiple failures followed by successful logins.
+- Review the source of authentication attempts.
+- Correlate authentication events with other security logs.
+
+10.What I Learned
+
+Through this lab, I learned how to:
+
+- Analyze Windows Security Event Logs.
+- Understand Event ID 4625 fields.
+- Identify information useful during authentication investigations.
+- Document findings in a SOC investigation format.
