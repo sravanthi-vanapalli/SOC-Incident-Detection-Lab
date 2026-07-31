@@ -1,0 +1,54 @@
+# Event ID 4625 - Failed Login Investigation
+
+## Incident Type
+Failed Authentication / Possible Brute Force
+
+## Event ID
+4625
+
+## Description
+An account failed to log on.
+
+## Evidence Collected
+
+Account Name:
+soc-test
+
+Computer:
+LAPTOP-U4QPF8QK
+
+Logon Type:
+2 (Interactive)
+
+Failure Reason:
+Unknown user name or bad password
+
+Status:
+0xC000006D
+
+Sub Status:
+0xC000006A
+
+Source Address:
+127.0.0.1
+
+## Analysis
+
+Multiple failed authentication attempts were observed against the soc-test account.
+
+The activity was intentionally generated as part of a SOC investigation lab.
+
+## MITRE ATT&CK Mapping
+
+Technique:
+T1110 - Brute Force
+
+## Severity
+
+Low
+
+## Recommendations
+
+- Monitor repeated failed login attempts
+- Investigate suspicious source IP addresses
+- Review successful logins after failures
